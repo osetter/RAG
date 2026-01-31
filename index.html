@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RAG System Project Visualization</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+        .gradient-text {
+            background: linear-gradient(90deg, #60a5fa, #a855f7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .step-node {
+            transition: all 0.3s ease;
+        }
+        .step-node:hover {
+            transform: translateY(-5px);
+            border-color: #60a5fa;
+        }
+    </style>
+</head>
+<body class="bg-[#0f172a] text-slate-200 overflow-x-hidden">
+
+    <!-- Header / Hero -->
+    <header class="relative min-h-screen flex items-center justify-center pt-20">
+        <div class="absolute inset-0 z-0 overflow-hidden">
+            <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-blue-600/20 rounded-full blur-[120px]"></div>
+            <div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-purple-600/20 rounded-full blur-[120px]"></div>
+        </div>
+        
+        <div class="container mx-auto px-6 z-10 text-center">
+            <h1 class="text-5xl md:text-7xl font-bold mb-6">Разработка <span class="gradient-text">RAG-системы</span></h1>
+            <p class="text-xl md:text-2xl text-slate-400 max-w-3xl mx-auto mb-10">
+                Автоматизация службы поддержки на основе семантического поиска и больших языковых моделей.
+            </p>
+            <div class="flex flex-wrap justify-center gap-4">
+                <a href="#arch" class="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded-full font-semibold transition-all shadow-lg shadow-blue-500/20">Архитектура</a>
+                <a href="#results" class="glass-card hover:bg-white/10 px-8 py-3 rounded-full font-semibold transition-all border border-slate-700">Результаты</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Project Goals -->
+    <section class="py-24 bg-slate-900/50">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h2 class="text-3xl font-bold mb-6">Цель проекта</h2>
+                    <p class="text-slate-400 leading-relaxed mb-6">
+                        Разработка прототипа системы, которая объединяет методы информационного поиска и генерации текста. Это позволяет LLM (языковым моделям) давать ответы, опираясь на реальные документы базы знаний, минимизируя "галлюцинации".
+                    </p>
+                    <ul class="space-y-4">
+                        <li class="flex items-center gap-3">
+                            <i class="fas fa-check-circle text-blue-500"></i>
+                            <span>Снижение нагрузки на операторов</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fas fa-check-circle text-blue-500"></i>
+                            <span>Использование официальных источников</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fas fa-check-circle text-blue-500"></i>
+                            <span>Многоязычная поддержка (RU/EN)</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="glass-card p-8 rounded-2xl border border-blue-500/20">
+                    <div class="flex items-center gap-4 mb-6">
+                        <div class="w-12 h-12 bg-blue-500/10 rounded-lg flex items-center justify-center text-blue-500">
+                            <i class="fas fa-microchip text-xl"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold">Стек технологий</h3>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="p-3 bg-white/5 rounded-lg border border-white/5 text-center">Python</div>
+                        <div class="p-3 bg-white/5 rounded-lg border border-white/5 text-center">NumPy</div>
+                        <div class="p-3 bg-white/5 rounded-lg border border-white/5 text-center">LLM / OpenAI</div>
+                        <div class="p-3 bg-white/5 rounded-lg border border-white/5 text-center">Embeddings</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Visual Pipeline (The RAG Flow) -->
+    <section id="arch" class="py-24">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl font-bold mb-16 text-center">Как это работает (RAG Pipeline)</h2>
+            
+            <div class="relative">
+                <!-- Line connecting nodes (Desktop) -->
+                <div class="hidden md:block absolute top-1/2 left-0 w-full h-0.5 bg-gradient-to-r from-blue-500 via-purple-500 to-green-500 -translate-y-1/2 opacity-20"></div>
+                
+                <div class="grid md:grid-cols-4 gap-8 relative z-10">
+                    <!-- Step 1 -->
+                    <div class="step-node glass-card p-6 rounded-xl border border-white/5 text-center">
+                        <div class="w-14 h-14 bg-blue-600 rounded-full flex items-center justify-center mx-auto mb-4 text-white shadow-lg shadow-blue-500/30">
+                            <i class="fas fa-search"></i>
+                        </div>
+                        <h4 class="font-bold mb-2">Запрос</h4>
+                        <p class="text-sm text-slate-400">Пользователь задает вопрос на естественном языке (RU/EN)</p>
+                    </div>
+                    
+                    <!-- Step 2 -->
+                    <div class="step-node glass-card p-6 rounded-xl border border-white/5 text-center">
+                        <div class="w-14 h-14 bg-purple-600 rounded-full flex items-center justify-center mx-auto mb-4 text-white shadow-lg shadow-purple-500/30">
+                            <i class="fas fa-vector-square"></i>
+                        </div>
+                        <h4 class="font-bold mb-2">Векторизация</h4>
+                        <p class="text-sm text-slate-400">Превращение текста в числовой вектор (Эмбеддинг)</p>
+                    </div>
+                    
+                    <!-- Step 3 -->
+                    <div class="step-node glass-card p-6 rounded-xl border border-white/5 text-center">
+                        <div class="w-14 h-14 bg-indigo-600 rounded-full flex items-center justify-center mx-auto mb-4 text-white shadow-lg shadow-indigo-500/30">
+                            <i class="fas fa-database"></i>
+                        </div>
+                        <h4 class="font-bold mb-2">Поиск Контекста</h4>
+                        <p class="text-sm text-slate-400">Нахождение топ-k релевантных кусков из базы знаний</p>
+                    </div>
+                    
+                    <!-- Step 4 -->
+                    <div class="step-node glass-card p-6 rounded-xl border border-white/5 text-center">
+                        <div class="w-14 h-14 bg-green-600 rounded-full flex items-center justify-center mx-auto mb-4 text-white shadow-lg shadow-green-500/30">
+                            <i class="fas fa-comment-dots"></i>
+                        </div>
+                        <h4 class="font-bold mb-2">Генерация</h4>
+                        <p class="text-sm text-slate-400">LLM формирует ответ на основе найденного контекста</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mathematics & Components -->
+    <section class="py-24 bg-[#1e293b]">
+        <div class="container mx-auto px-6">
+            <div class="grid lg:grid-cols-2 gap-16">
+                <!-- Math -->
+                <div>
+                    <h2 class="text-3xl font-bold mb-8">Математический аппарат</h2>
+                    <div class="bg-black/30 p-8 rounded-2xl border border-white/10">
+                        <p class="mb-4 text-slate-300">Оценка релевантности происходит через <strong>Косинусное сходство</strong>:</p>
+                        <div class="text-2xl text-center py-6 font-mono text-blue-400">
+                            $$sim (q, d_i) = \frac{q \cdot d_i}{\|q\| \cdot \|d_i\|}$$
+                        </div>
+                        <p class="text-sm text-slate-400 mt-4">
+                            Векторы нормализуются, что позволяет находить семантическую близость между запросом пользователя ($q$) и документом ($d_i$) через скалярное произведение.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Software Modules -->
+                <div>
+                    <h2 class="text-3xl font-bold mb-8">Модули системы</h2>
+                    <div class="space-y-4">
+                        <details class="glass-card rounded-lg group" open>
+                            <summary class="p-4 cursor-pointer font-semibold flex justify-between items-center list-none">
+                                <span>config.py & document_loader.py</span>
+                                <i class="fas fa-chevron-down transition-transform group-open:rotate-180"></i>
+                            </summary>
+                            <div class="p-4 pt-0 text-slate-400 border-t border-white/5">
+                                Управление параметрами и разбиение документов на перекрывающиеся "чанки" для сохранения контекста.
+                            </div>
+                        </details>
+                        <details class="glass-card rounded-lg group">
+                            <summary class="p-4 cursor-pointer font-semibold flex justify-between items-center list-none">
+                                <span>embeddings.py & vector_store.py</span>
+                                <i class="fas fa-chevron-down transition-transform group-open:rotate-180"></i>
+                            </summary>
+                            <div class="p-4 pt-0 text-slate-400 border-t border-white/5">
+                                Генерация векторов и их персистентное хранение на диске с использованием NumPy.
+                            </div>
+                        </details>
+                        <details class="glass-card rounded-lg group">
+                            <summary class="p-4 cursor-pointer font-semibold flex justify-between items-center list-none">
+                                <span>rag.py & main.py</span>
+                                <i class="fas fa-chevron-down transition-transform group-open:rotate-180"></i>
+                            </summary>
+                            <div class="p-4 pt-0 text-slate-400 border-t border-white/5">
+                                Логика управления промптами и консольный интерфейс для взаимодействия с пользователем.
+                            </div>
+                        </details>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Results Table -->
+    <section id="results" class="py-24">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl font-bold mb-12 text-center">Результаты тестирования</h2>
+            
+            <div class="overflow-x-auto glass-card rounded-2xl">
+                <table class="w-full text-left">
+                    <thead class="bg-white/5 text-slate-300">
+                        <tr>
+                            <th class="p-6">Запрос пользователя</th>
+                            <th class="p-6">Релевантность</th>
+                            <th class="p-6">Источник</th>
+                            <th class="p-6">Статус</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-white/5">
+                        <tr class="hover:bg-white/5 transition-colors">
+                            <td class="p-6 italic">Как восстановить пароль?</td>
+                            <td class="p-6">0.83</td>
+                            <td class="p-6 text-sm">FAQ / Регистрация</td>
+                            <td class="p-6"><span class="bg-green-500/20 text-green-400 text-xs px-2 py-1 rounded">Высокая</span></td>
+                        </tr>
+                        <tr class="hover:bg-white/5 transition-colors">
+                            <td class="p-6 italic">Как отменить подписку?</td>
+                            <td class="p-6">0.79</td>
+                            <td class="p-6 text-sm">FAQ / Оплата</td>
+                            <td class="p-6"><span class="bg-green-500/20 text-green-400 text-xs px-2 py-1 rounded">Высокая</span></td>
+                        </tr>
+                        <tr class="hover:bg-white/5 transition-colors">
+                            <td class="p-6 italic">Сайт не открывается</td>
+                            <td class="p-6">0.71</td>
+                            <td class="p-6 text-sm">Тех. вопросы</td>
+                            <td class="p-6"><span class="bg-blue-500/20 text-blue-400 text-xs px-2 py-1 rounded">Средняя</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Resilience Cases -->
+            <div class="mt-16 grid md:grid-cols-3 gap-8">
+                <div class="p-6 border-l-4 border-blue-500 bg-blue-500/5">
+                    <h5 class="font-bold mb-2">Доступна LLM</h5>
+                    <p class="text-sm text-slate-400">Генерация связного ответа на основе контекста.</p>
+                </div>
+                <div class="p-6 border-l-4 border-yellow-500 bg-yellow-500/5">
+                    <h5 class="font-bold mb-2">LLM Офлайн</h5>
+                    <p class="text-sm text-slate-400">Резервный режим: возврат исходных фрагментов базы знаний.</p>
+                </div>
+                <div class="p-6 border-l-4 border-red-500 bg-red-500/5">
+                    <h5 class="font-bold mb-2">Нет данных</h5>
+                    <p class="text-sm text-slate-400">Система корректно сообщает о недостаточности информации.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 border-t border-white/10">
+        <div class="container mx-auto px-6 text-center">
+            <p class="text-slate-500 text-sm">
+                Проект выполнен в рамках исследования применения Retrieval-Augmented Generation.
+            </p>
+            <div class="mt-4 flex justify-center gap-6">
+                <i class="fab fa-github hover:text-white cursor-pointer transition-colors"></i>
+                <i class="fas fa-file-alt hover:text-white cursor-pointer transition-colors"></i>
+                <i class="fas fa-envelope hover:text-white cursor-pointer transition-colors"></i>
+            </div>
+        </div>
+    </footer>
+
+    <!-- MathJax for Formulas -->
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</body>
+</html>
